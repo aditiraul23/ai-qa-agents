@@ -1,0 +1,15 @@
+{
+  "name": "qa-agents-markdown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runs the Playwright suite written by the playwright-script-generator skill",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.88",
+    "@playwright/test": "^1.66.1"
+  }
+}

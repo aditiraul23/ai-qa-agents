@@ -1,0 +1,7 @@
+{
+  "name": "saucedemo",
+  "baseURL": "https://www.saucedemo.com",
+  "login": true,
+  "passwordEnv": "SAUCEDEMO_PASSWORD",
+  "appGuide": "knowledge_base/saucedemo_app_guide.md"
+}

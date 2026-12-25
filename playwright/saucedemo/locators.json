@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {
+      "name": "LoginPage",
+      "path": "/",
+      "elements": [
+        {"name": "usernameInput", "locator": "page.getByRole('textbox', { name: 'Username' })", "verified": true},
+        {"name": "passwordInput", "locator": "page.getByRole('textbox', { name: 'Password' })", "verified": true},
+        {"name": "loginButton", "locator": "page.getByRole('button', { name: 'Login' })", "verified": true}
+      ]
+    },
+    {
+      "name": "InventoryPage",
+      "path": "/inventory.html",
+      "elements": [
+        {"name": "title", "locator": "page.locator('[data-test=\"title\"]')", "verified": true}
+      ]
+    }
+  ],
+  "notes": "LoginPage is used by tests/auth.setup.ts. Pages behind login are explored with the session that setup saves, never by typing the password. The Products title is a <span data-test=\"title\"> with no role, so it uses the data-test attribute; the same attribute is the title on the other logged-in pages. Menu items (Logout etc.) are hidden until 'Open Menu' is clicked; sort is combobox 'Sort products'."
+}

@@ -1,0 +1,57 @@
+Feature: Swag Labs Login, Cart and Checkout (https://www.saucedemo.com)
+
+User Story:
+As a shopper, I want to log in, add products to my cart and complete checkout so that I can place an order.
+
+Acceptance Criteria:
+
+1. Login
+   - Given I am on the login page
+   - When I enter username "standard_user" and the valid password and click Login
+   - Then I should land on the Products page (/inventory.html)
+
+2. Login Errors
+   - Given I am on the login page
+   - When I click Login with an empty username
+   - Then I should see "Epic sadface: Username is required"
+   - When I enter a username but an empty password
+   - Then I should see "Epic sadface: Password is required"
+   - When I enter a wrong username or password
+   - Then I should see "Epic sadface: Username and password do not match any user in this service"
+   - When I log in as "locked_out_user"
+   - Then I should see "Epic sadface: Sorry, this user has been locked out."
+
+3. Protected Pages
+   - Given I am not logged in
+   - When I open /inventory.html directly
+   - Then I should be sent back to the login page with an error saying I can only access it when logged in
+
+4. Cart
+   - Given I am logged in
+   - When I click "Add to cart" on a product
+   - Then the cart badge should show the number of items in the cart
+   - And the button should change to "Remove"
+   - When I remove the item
+   - Then the cart badge should disappear
+
+5. Product Sorting
+   - Given I am on the Products page
+   - When I sort by "Price (low to high)"
+   - Then products should be listed from the cheapest to the most expensive
+
+6. Checkout Information
+   - Given I have at least one item in my cart and click Checkout
+   - When I click Continue with First Name, Last Name or Postal Code empty
+   - Then I should see "Error: First Name is required", "Error: Last Name is required" or "Error: Postal Code is required"
+
+7. Checkout Overview and Complete
+   - Given I entered valid checkout information
+   - Then the overview should show the item total, tax, and total (item total + tax)
+   - When I click Finish
+   - Then I should see "Thank you for your order!"
+   - And the cart badge should be gone
+
+8. Logout
+   - Given I am logged in
+   - When I open the menu and click Logout
+   - Then I should return to the login page
