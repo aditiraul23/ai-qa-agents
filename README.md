@@ -1,6 +1,6 @@
 # QA Agents in Markdown: Test Cases + Playwright Scripts
 
-Two QA agents built **only from Markdown instructions**: no Python, no LangChain, no API key.
+Two QA agents built **only from Markdown instructions**: no agent code to write, no API key.
 You open this folder in **Claude Code** or **Cursor**, and the AI assistant does the work by
 following the instructions step by step.
 
@@ -10,9 +10,6 @@ following the instructions step by step.
 
 Works for **any website**. Worked example: [Swag Labs (saucedemo.com)](https://www.saucedemo.com):
 login, cart, sorting, checkout and logout.
-
-It is the companion to my Python project **`agentic`**, which builds the same two agents from
-scratch with LangGraph, LangChain, ChromaDB and LLM API calls. Same steps, two ways of building.
 
 ## How it works
 
@@ -30,25 +27,6 @@ requirements/saucedemo_checkout.txt
   → write one spec at a time (saved right away) → npx playwright test
   → fix failures (max 2 attempts) → report + memory
 ```
-
-## Markdown version vs Python version
-
-| | This project (Markdown) | `agentic` (Python) |
-|---|---|---|
-| What I built | Instructions for an existing agent (Claude Code / Cursor) | The agent itself |
-| The AI | The assistant's own model | Any LLM over its API (Groq, OpenAI, Claude, Gemini) |
-| Workflow | Numbered steps in `SKILL.md` | LangGraph nodes and edges |
-| RAG | The assistant reads `knowledge_base/` | ChromaDB vector search |
-| Short-term memory | The chat itself | LangGraph state |
-| Long-term memory | `memory/*.md` files | ChromaDB memory collection |
-| Locator cache | `playwright/<site>/locators.json` | `playwright_output/locators.json` |
-| Browser | Playwright MCP (`.mcp.json`) | Playwright MCP through `langchain-mcp-adapters` |
-| Human in the loop | The assistant asks in chat | `input()` prompts in the terminal |
-| Validation | Rules the assistant checks itself | Code checks and retries |
-| Runs without a person | No | Yes (scripts, CI) |
-
-**When to use which:** the Markdown version is fastest to build and change (edit a text file).
-The Python version gives full control: any model, exact retry logic, runs in CI.
 
 ## Setup (once)
 
